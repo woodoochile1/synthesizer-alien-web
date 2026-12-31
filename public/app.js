@@ -326,6 +326,57 @@
     });
   });
 
+  // --- XenoFader Category Filters & UI Lightbox ---
+  const xfChips = document.querySelectorAll('.xf-chip');
+  const xfCards = document.querySelectorAll('.plugin-card');
+  xfChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const cat = chip.dataset.xfCat;
+      xfChips.forEach((c) => c.classList.toggle('active', c === chip));
+      xfCards.forEach((card) => {
+        const show =
+          cat === 'All' ||
+          (cat === 'Featured' && card.dataset.xfFeatured === 'true') ||
+          card.dataset.xfCat === cat;
+        card.classList.toggle('is-hidden-xf', !show);
+      });
+    });
+  });
+
+  const lightbox = document.getElementById('plugin-lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbCode = document.getElementById('lightbox-code');
+  const lbTitle = document.getElementById('lightbox-title');
+  const lbDesc = document.getElementById('lightbox-desc');
+  const lbClose = document.getElementById('lightbox-close');
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('active');
+    document.body.classList.remove('theater-open');
+  }
+
+  document.querySelectorAll('[data-zoom-img]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!lightbox || !lbImg) return;
+      lbImg.src = btn.dataset.zoomImg;
+      lbImg.alt = btn.dataset.zoomTitle || '';
+      if (lbCode) lbCode.textContent = btn.dataset.zoomCode || '';
+      if (lbTitle) lbTitle.textContent = btn.dataset.zoomTitle || '';
+      if (lbDesc) lbDesc.textContent = btn.dataset.zoomDesc || '';
+      lightbox.classList.add('active');
+      document.body.classList.add('theater-open');
+    });
+  });
+
+  lbClose?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox?.classList.contains('active')) closeLightbox();
+  });
+
   // --- Alien Archive expand/collapse ---
   const loreToggle = document.getElementById('lore-toggle');
   const loreStory = document.getElementById('lore-story');

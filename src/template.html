@@ -225,10 +225,31 @@
               <img class="xf-logo" src="/assets/xenofader-logo.png" width="960" height="320" alt="XenoFader logo" />
               <p class="section-desc" style="margin:0">{{XENOFADER_INTRO}}</p>
             </div>
-            <button class="btn btn-primary" type="button" data-filter-album="solar-system">Hear It in Solar System →</button>
+            <div class="xf-stats-mini">
+              <div class="stat-card">
+                <span class="stat-value">{{PLUGIN_COUNT}}</span>
+                <span class="stat-label">AU Plugins</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value">{{APP_COUNT}}</span>
+                <span class="stat-label">Standalone Apps</span>
+              </div>
+            </div>
           </div>
 
-          <div class="xf-grid">
+          <div class="xf-filter-bar">
+            <div class="chip-row" role="group" aria-label="Filter XenoFader tools">
+              <button class="chip xf-chip active" type="button" data-xf-cat="Featured">Featured (9)</button>
+              <button class="chip xf-chip" type="button" data-xf-cat="All">All Tools ({{UNIQUE_TOOL_COUNT}})</button>
+              <button class="chip xf-chip" type="button" data-xf-cat="Synths & Instruments">Synths &amp; Instruments</button>
+              <button class="chip xf-chip" type="button" data-xf-cat="Generative & MIDI">Generative &amp; MIDI</button>
+              <button class="chip xf-chip" type="button" data-xf-cat="Mastering & FX">Mastering &amp; FX</button>
+              <button class="chip xf-chip" type="button" data-xf-cat="Standalone Apps">Standalone Apps</button>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button" data-filter-album="solar-system">Hear in Solar System →</button>
+          </div>
+
+          <div class="xf-grid" id="xf-grid">
             {{PLUGINS_HTML}}
           </div>
 
@@ -236,6 +257,20 @@
         </div>
       </div>
     </section>
+
+    <div class="lightbox-backdrop" id="plugin-lightbox" role="dialog" aria-modal="true" aria-label="Plugin interface preview">
+      <div class="lightbox-card">
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close preview">✕</button>
+        <img id="lightbox-img" src="" alt="" />
+        <div class="lightbox-meta">
+          <div>
+            <span class="badge" id="lightbox-code"></span>
+            <h3 id="lightbox-title" style="margin:0.45rem 0 0.25rem"></h3>
+            <p id="lightbox-desc" style="margin:0;color:var(--text-muted);font-size:0.92rem"></p>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- THE ALIEN ARCHIVE (BLOGGER STORY) -->
     <section class="section" id="alien-log">

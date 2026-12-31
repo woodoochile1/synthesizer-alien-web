@@ -1145,6 +1145,21 @@ button {
   filter: drop-shadow(0 0 22px rgba(34, 243, 255, 0.26));
 }
 
+.xf-stats-mini {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 0.75rem;
+}
+
+.xf-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
 .xf-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1154,16 +1169,154 @@ button {
 .plugin-card {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  padding: 1.35rem;
+  overflow: hidden;
   border-radius: var(--radius-md);
-  background: rgba(4, 8, 22, 0.76);
+  background: rgba(4, 8, 22, 0.8);
   border: 1px solid rgba(34, 243, 255, 0.18);
-  transition: transform 0.22s ease, border-color 0.22s ease;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.plugin-card.is-hidden-xf {
+  display: none;
 }
 .plugin-card:hover {
   transform: translateY(-3px);
   border-color: var(--cyan);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(34, 243, 255, 0.1);
+}
+
+.plugin-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at center, rgba(34, 243, 255, 0.12), rgba(4, 7, 20, 0.96) 72%);
+  border-bottom: 1px solid rgba(34, 243, 255, 0.14);
+}
+.plugin-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.35s ease;
+}
+.plugin-card:hover .plugin-media img {
+  transform: scale(1.04);
+}
+.plugin-media.is-icon {
+  display: grid;
+  place-items: center;
+}
+.plugin-media.is-icon img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.plugin-media.is-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+}
+.plugin-ph-code {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+}
+.plugin-ph-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.plugin-zoom-hint {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(4, 6, 17, 0.85);
+  border: 1px solid rgba(34, 243, 255, 0.32);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--cyan);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.plugin-card:hover .plugin-zoom-hint,
+.plugin-media:focus-visible .plugin-zoom-hint {
+  opacity: 1;
+}
+
+.plugin-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.15rem 1.25rem 1.25rem;
+  flex: 1;
+}
+
+/* Lightbox modal for plugin UI zoom */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(2, 4, 12, 0.92);
+  backdrop-filter: blur(8px);
+}
+.lightbox-backdrop.active {
+  display: flex;
+}
+.lightbox-card {
+  position: relative;
+  width: min(940px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  border-radius: var(--radius-lg);
+  background: #070c1f;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 0 64px rgba(34, 243, 255, 0.2);
+  padding: 1rem;
+}
+.lightbox-card img {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: #030612;
+}
+.lightbox-meta {
+  padding: 0.9rem 0.4rem 0.2rem;
+}
+.lightbox-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: rgba(4, 6, 17, 0.9);
+  color: var(--text);
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+}
+.lightbox-close:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
 }
 
 .plugin-top {

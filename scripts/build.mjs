@@ -169,21 +169,34 @@ const tracksHtml = allTracks
 const pluginsHtml = pluginsData.plugins
   .map((p) => {
     const album = albumsData.albums.find((a) => a.id === p.featuredInAlbumId);
+    const kindBadge =
+      p.kind === 'Plugin + App' ? 'badge-emerald' : p.kind === 'Standalone App' ? 'badge-magenta' : '';
+    const mediaHtml = p.image
+      ? `<button class="plugin-media${p.isIcon ? ' is-icon' : ''}" type="button" data-zoom-img="${esc(p.image)}" data-zoom-title="${esc(p.name)}" data-zoom-code="${esc(p.code)}" data-zoom-desc="${esc(p.description)}" aria-label="Inspect ${esc(p.name)} interface">
+           <img src="${esc(p.image)}" alt="${esc(p.name)} ${p.isIcon ? 'icon' : 'plugin interface'}" loading="lazy" />
+           ${p.isIcon ? '' : '<span class="plugin-zoom-hint">Inspect UI ↗</span>'}
+         </button>`
+      : `<div class="plugin-media is-placeholder" aria-hidden="true">
+           <span class="plugin-ph-code">${esc(p.code)}</span>
+           <span class="plugin-ph-label">${esc(p.kind)}</span>
+         </div>`;
     return `
-    <article class="plugin-card">
-      <div class="plugin-top">
-        <span class="badge">${esc(p.code)}</span>
-        <span class="badge badge-magenta">${esc(p.status)}</span>
-      </div>
-      <h3>${esc(p.name)}</h3>
-      <p>${esc(p.description)}</p>
-      <div class="format-tags">
-        ${(p.formats || []).map((f) => `<span class="format-tag">${esc(f)}</span>`).join('')}
-        <span class="format-tag">${esc(p.category)}</span>
-      </div>
-      <div class="track-links" style="margin-top:0.5rem">
-        ${album ? `<button class="text-link" type="button" data-filter-album="${esc(album.id)}">Heard in ${esc(album.title)} →</button>` : '<span></span>'}
-        ${p.url ? `<a class="text-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Get Plugin ↗</a>` : `<span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-dim)">Link soon</span>`}
+    <article class="plugin-card${p.featured ? '' : ' is-hidden-xf'}" data-xf-cat="${esc(p.category)}" data-xf-featured="${p.featured ? 'true' : 'false'}">
+      ${mediaHtml}
+      <div class="plugin-body">
+        <div class="plugin-top">
+          <span class="badge">${esc(p.code)}</span>
+          <span class="badge ${kindBadge}">${esc(p.kind)}</span>
+        </div>
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.description)}</p>
+        <div class="format-tags">
+          ${(p.formats || []).map((f) => `<span class="format-tag">${esc(f)}</span>`).join('')}
+        </div>
+        <div class="track-links" style="margin-top:0.5rem">
+          ${album ? `<button class="text-link" type="button" data-filter-album="${esc(album.id)}">In ${esc(album.title)} →</button>` : '<span></span>'}
+          ${p.image && !p.isIcon ? `<button class="text-link" type="button" data-zoom-img="${esc(p.image)}" data-zoom-title="${esc(p.name)}" data-zoom-code="${esc(p.code)}" data-zoom-desc="${esc(p.description)}">Zoom UI</button>` : `<span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-dim)">macOS</span>`}
+        </div>
       </div>
     </article>`;
   })
@@ -299,6 +312,9 @@ const html = template
   .replaceAll('{{TRACKS_HTML}}', tracksHtml)
   .replaceAll('{{XENOFADER_INTRO}}', esc(pluginsData.intro))
   .replaceAll('{{XENOFADER_NOTE}}', esc(pluginsData.statusNote))
+  .replaceAll('{{PLUGIN_COUNT}}', String(pluginsData.totalPlugins))
+  .replaceAll('{{APP_COUNT}}', String(pluginsData.totalApps))
+  .replaceAll('{{UNIQUE_TOOL_COUNT}}', String(pluginsData.plugins.length))
   .replaceAll('{{PLUGINS_HTML}}', pluginsHtml)
   .replaceAll('{{LORE_HTML}}', loreHtml)
   .replaceAll('{{INFLUENCES}}', esc(site.influences.join(', ')))
