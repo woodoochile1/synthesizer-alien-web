@@ -1,0 +1,190 @@
+{
+  "lastSynced": "2026-12-31",
+  "featuredVideoId": "Kgvj2clrVEc",
+  "latestVideoId": "G37n8kBeRM0",
+  "albums": [
+    {
+      "id": "solar-system",
+      "code": "ALBUM 01",
+      "title": "Solar System",
+      "playlistId": "PLcEJiEMt9ozk",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLcEJiEMt9ozk",
+      "accent": "cyan",
+      "mood": "Space Journey",
+      "theme": "A cinematic sonic voyage from the burning core of the Sun across every planet, the Moon, and into the frozen dark beyond Pluto.",
+      "xenofaderNote": "Textural pads, evolving drones, and orbital echoes sculpted with XenoFader instruments.",
+      "tracks": [
+        {
+          "id": "Mp3LRYMXM9U",
+          "code": "SOL-00",
+          "title": "SUN: Journey to the Burning Star",
+          "duration": "13:11",
+          "published": "2026-09-18",
+          "moods": ["Space Journey", "Focus"],
+          "description": "Journey to the heart of our Solar System and experience the immense power of the Sun through atmospheric synthesizers and cinematic drones."
+        },
+        {
+          "id": "Ma-VAjoNums",
+          "code": "SOL-01",
+          "title": "MERCURY: Journey to the Swift Planet",
+          "duration": "36:16",
+          "published": "2026-09-20",
+          "moods": ["Space Journey", "Focus"],
+          "description": "Travel across the scorched landscapes of Mercury, the smallest and fastest planet in our Solar System."
+        },
+        {
+          "id": "RQO_yx8WlSo",
+          "code": "SOL-02",
+          "title": "VENUS: Journey to the Veiled World",
+          "duration": "24:23",
+          "published": "2026-09-22",
+          "moods": ["Space Journey", "Sleep"],
+          "description": "Enter the glowing atmosphere of Venus, a mysterious world hidden beneath dense amber clouds."
+        },
+        {
+          "id": "Q6NPacef3XA",
+          "code": "SOL-03",
+          "title": "EARTH: Journey to the Blue Planet",
+          "duration": "32:37",
+          "published": "2026-09-24",
+          "moods": ["Space Journey", "Sleep", "Focus"],
+          "description": "See our home from the silence of space — oceans, clouds, living landscapes, and a fragile blue glow beneath the stars."
+        },
+        {
+          "id": "Qgy-gJS1X8s",
+          "code": "SOL-03B",
+          "title": "The Moon: Earthrise from the Moon",
+          "duration": "40:41",
+          "published": "2026-10-20",
+          "moods": ["Space Journey", "Sleep"],
+          "description": "A relaxing cosmic ambient journey inspired by the view of Earth rising above the silent lunar horizon."
+        },
+        {
+          "id": "Kgvj2clrVEc",
+          "code": "SOL-04",
+          "title": "MARS: Journey to the Red Desert",
+          "duration": "34:41",
+          "published": "2026-09-26",
+          "moods": ["Space Journey", "Focus"],
+          "description": "Cross the red desert of Mars through deep analog drones, ancient valleys, immense volcanoes, and dust-covered plains."
+        },
+        {
+          "id": "cf0Bj-FSq4M",
+          "code": "SOL-05",
+          "title": "JUPITER: Journey to the Gas Giant",
+          "duration": "22:54",
+          "published": "2026-09-28",
+          "moods": ["Space Journey", "Focus"],
+          "description": "Approach the immense swirling clouds of Jupiter, the largest planet in our Solar System."
+        },
+        {
+          "id": "ldoH0GsUigc",
+          "code": "SOL-06",
+          "title": "SATURN: Journey to the Ringed World",
+          "duration": "35:27",
+          "published": "2026-10-03",
+          "moods": ["Space Journey", "Sleep", "Focus"],
+          "description": "Glide above the magnificent ice rings of Saturn on an immersive, peaceful voyage through deep space."
+        },
+        {
+          "id": "ZjTYckPC9mc",
+          "code": "SOL-07",
+          "title": "URANUS: Journey to the Ice Giant",
+          "duration": "24:21",
+          "published": "2026-09-30",
+          "moods": ["Space Journey", "Sleep"],
+          "description": "Venture into the cold cyan atmosphere of Uranus, the distant ice giant that rotates on its side."
+        },
+        {
+          "id": "74Kt2pQKus4",
+          "code": "SOL-08",
+          "title": "NEPTUNE: Journey to the Blue Giant",
+          "duration": "24:18",
+          "published": "2026-10-06",
+          "moods": ["Space Journey", "Sleep"],
+          "description": "Sail across the deep azure storms and supersonic winds of Neptune at the outer edge of the planets."
+        },
+        {
+          "id": "qY6b5T27l18",
+          "code": "SOL-09",
+          "title": "PLUTO: Journey to the Distant World",
+          "duration": "41:31",
+          "published": "2026-10-09",
+          "moods": ["Space Journey", "Sleep"],
+          "description": "Drift towards Pluto, a small frozen world floating in the mysterious darkness beyond Neptune."
+        }
+      ]
+    },
+    {
+      "id": "alien-healing-songs",
+      "code": "ALBUM 02",
+      "title": "Alien Healing Songs",
+      "playlistId": "PLCm0oNV3hlQg",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLCm0oNV3hlQg",
+      "accent": "emerald",
+      "mood": "Healing & Frequencies",
+      "theme": "Long-form frequency soundscapes tuned to 432 Hz, 963 Hz, Theta 6 Hz, and Alpha 10.5 Hz for deep meditation, calm, and creative flow.",
+      "xenofaderNote": "Pure harmonic resonance and spatial modulation tuned with XenoFader tools.",
+      "tracks": [
+        {
+          "id": "G37n8kBeRM0",
+          "code": "HLG-04",
+          "title": "10.5 Hz — Law of Attraction, Abundance & Coherence",
+          "duration": "1:31:26",
+          "published": "2026-11-20",
+          "moods": ["Healing & Frequencies", "Focus", "Sleep"],
+          "description": "A 90-minute 10.5 Hz alpha-range frequency session blending luminous synthesizer textures for meditation and coherence."
+        },
+        {
+          "id": "FMlIs1d7oFY",
+          "code": "HLG-03",
+          "title": "COSMIC VOYAGE — Spiritual Connection (963 Hz)",
+          "duration": "41:55",
+          "published": "2026-11-11",
+          "moods": ["Healing & Frequencies", "Sleep"],
+          "description": "A 963 Hz cosmic ambient journey crafted with expansive synthesizer soundscapes that invite you to slow down and tune in."
+        },
+        {
+          "id": "flhUtQvElbI",
+          "code": "HLG-02",
+          "title": "432 Hz — Calming Tone From Outer Space",
+          "duration": "1:01:19",
+          "published": "2026-11-08",
+          "moods": ["Healing & Frequencies", "Sleep", "Focus"],
+          "description": "Over an hour of calming 432 Hz space ambient textures designed to leave everyday noise far behind."
+        },
+        {
+          "id": "SX54ldW6kVA",
+          "code": "HLG-01",
+          "title": "Relaxing Meditation & Creation — Theta 6 Hz",
+          "duration": "1:17:37",
+          "published": "2026-10-20",
+          "moods": ["Healing & Frequencies", "Sleep"],
+          "description": "Drift into a spacious cosmic soundscape built around a warm 6 Hz theta pulse for deep meditation and creative rest."
+        }
+      ]
+    },
+    {
+      "id": "music-for-bots-and-aliens",
+      "code": "ALBUM 03",
+      "title": "Music For Bots & Aliens",
+      "playlistId": "PLNOPRhcNz2aM",
+      "playlistUrl": "https://www.youtube.com/playlist?list=PLNOPRhcNz2aM",
+      "accent": "magenta",
+      "mood": "Trance & Bots",
+      "theme": "High-energy electronic transmissions, kinetic trance grooves, and futuristic arpeggios engineered for machines and intergalactic dancefloors.",
+      "xenofaderNote": "Driving sequences and alien synth leads programmed with custom XenoFader patches.",
+      "tracks": [
+        {
+          "id": "zy_w4Q5koD0",
+          "code": "BOT-01",
+          "title": "Smashing Trance Dancing Robot",
+          "duration": "31:17",
+          "published": "2026-11-05",
+          "moods": ["Trance & Bots", "Focus"],
+          "description": "A robot comes alive on the electronic dancefloor — 31 minutes of kinetic trance and futuristic synthesizer momentum."
+        }
+      ]
+    }
+  ]
+}

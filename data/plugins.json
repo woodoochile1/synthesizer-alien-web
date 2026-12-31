@@ -1,0 +1,41 @@
+{
+  "brand": "XenoFader",
+  "headline": "Instruments Forged Off-World",
+  "intro": "Every transmission on Synthesizer Alien starts inside our own lab. Under the XenoFader label, we design custom synthesizers and cosmic sound-shaping plugins built specifically for drifting pads, resonant drones, and alien melodies.",
+  "statusNote": "The official XenoFader plugin catalog is currently syncing. Drop in your real plugin specs, screenshots, and download links anytime in data/plugins.json.",
+  "plugins": [
+    {
+      "id": "xf-slot-01",
+      "code": "XF-01",
+      "name": "Synthesizer Instrument — Coming Soon",
+      "category": "Cosmic Synth",
+      "status": "Transmission Pending",
+      "formats": ["VST3", "AU"],
+      "description": "Custom XenoFader instrument used to craft Synthesizer Alien's evolving pads and classic 1970s-inspired leads. Full specs and download link arriving soon.",
+      "featuredInAlbumId": "solar-system",
+      "url": ""
+    },
+    {
+      "id": "xf-slot-02",
+      "code": "XF-02",
+      "name": "Frequency & Drone Engine — Coming Soon",
+      "category": "Ambient / Healing",
+      "status": "Transmission Pending",
+      "formats": ["VST3", "AU"],
+      "description": "Harmonic texture and frequency generator powering long-form 432 Hz, 963 Hz, and Theta/Alpha sessions. Full release details arriving soon.",
+      "featuredInAlbumId": "alien-healing-songs",
+      "url": ""
+    },
+    {
+      "id": "xf-slot-03",
+      "code": "XF-03",
+      "name": "Spatial FX Processor — Coming Soon",
+      "category": "Effect Plugin",
+      "status": "Transmission Pending",
+      "formats": ["VST3", "AU"],
+      "description": "Deep-space echo, shimmer, and kinetic modulation tool heard across both ambient voyages and robotic trance sequences.",
+      "featuredInAlbumId": "music-for-bots-and-aliens",
+      "url": ""
+    }
+  ]
+}

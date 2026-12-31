@@ -1,0 +1,43 @@
+name: Sync YouTube & Blogger and Build
+
+on:
+  schedule:
+    - cron: '0 7 * * *' # Daily at 07:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync YouTube playlists and Blogger feed
+        run: npm run update
+
+      - name: Commit updated data and build
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "synthesizer-alien-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/
+            git commit -m "chore: auto-sync YouTube & Blogger transmissions"
+            git push
+          else
+            echo "No new transmissions detected."
+          fi
+
+      - name: Deploy to Cloudflare Pages (if secrets configured)
+        if: env.CF_API_TOKEN != '' && env.CF_ACCOUNT_ID != ''
+        env:
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler pages deploy dist --project-name=synthesizeralien --branch=main

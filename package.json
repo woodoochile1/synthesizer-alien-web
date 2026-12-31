@@ -1,0 +1,15 @@
+{
+  "name": "synthesizer-alien-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official web console for Synthesizer Alien & XenoFader — 100% static, portable to Cloudflare Pages or Hostinger.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "sync": "node scripts/sync.mjs",
+    "update": "node scripts/sync.mjs && node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

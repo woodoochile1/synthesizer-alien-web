@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{SITE_TITLE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}" />
+  <meta name="theme-color" content="#040611" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{SITE_TITLE}}" />
+  <meta property="og:description" content="{{META_DESCRIPTION}}" />
+  <meta property="og:image" content="/assets/alien-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{SITE_TITLE}}" />
+  <meta name="twitter:description" content="{{META_DESCRIPTION}}" />
+  <meta name="twitter:image" content="/assets/alien-hero.jpg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{{JSON_LD}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Synthesizer Alien home">
+        <img class="brand-avatar" src="/assets/alien-avatar.png" width="44" height="44" alt="Synthesizer Alien emblem" />
+        <span class="brand-text">
+          <span class="brand-title">SYNTHESIZER ALIEN</span>
+          <span class="brand-sub">SPACE AMBIENT · XENOFADER</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#player">Listen</a>
+        <a href="#albums">Albums</a>
+        <a href="#transmissions">Transmissions</a>
+        <a href="#xenofader">XenoFader</a>
+        <a href="#alien-log">Alien Log</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-yt btn-sm" href="{{YOUTUBE_SUBSCRIBE_URL}}" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          Subscribe
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="signal-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Signal Locked · {{HANDLE}}</span>
+          </div>
+          <h1><span class="gradient-text">{{TAGLINE}}</span></h1>
+          <p class="hero-lead">{{SUBTITLE}}</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#player" data-play-id="{{LATEST_VIDEO_ID}}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Play Latest Signal
+            </a>
+            <a class="btn btn-ghost" href="#albums">Explore Albums</a>
+            <a class="btn btn-ghost" href="#xenofader">XenoFader Lab</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="stat-value">{{ALBUM_COUNT}}</span>
+              <span class="stat-label">Themed Albums</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">{{TRACK_COUNT}}</span>
+              <span class="stat-label">Transmissions</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">{{TOTAL_HOURS}}</span>
+              <span class="stat-label">Cosmic Audio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <div class="hero-frame-inner">
+              <img class="hero-art" src="/assets/alien-hero.jpg" width="960" height="960" alt="Synthesizer Alien performing on glowing cosmic synthesizers in front of a spiral galaxy" />
+              <div class="hero-telemetry">
+                <span class="hero-telemetry-live">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  FREQ 432.0 HZ
+                </span>
+                <span>ORIGIN: DEEP SPACE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE AMBIENT DRONE CONSOLE -->
+    <section class="drone-section" aria-label="Interactive space drone console">
+      <div class="container">
+        <div class="drone-console">
+          <button class="drone-toggle" id="drone-toggle" type="button" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm-2 12.5v-7l6 3.5z"/></svg>
+            <span>SIGNAL DRONE</span>
+          </button>
+
+          <div class="drone-mid">
+            <div class="drone-header-row">
+              <div class="drone-title">INTERACTIVE WEB SYNTH · <strong id="drone-label">DRONE STANDBY</strong></div>
+              <div class="freq-pills" role="group" aria-label="Drone frequency preset">
+                <button class="freq-pill active" type="button" data-preset="432">432 Hz</button>
+                <button class="freq-pill" type="button" data-preset="528">528 Hz</button>
+                <button class="freq-pill" type="button" data-preset="963">963 Hz</button>
+                <button class="freq-pill" type="button" data-preset="theta">Theta 6 Hz</button>
+              </div>
+            </div>
+            <div class="drone-sliders">
+              <label class="slider-group">
+                <span>FILTER</span>
+                <input id="drone-cutoff" type="range" min="180" max="2400" value="520" />
+              </label>
+              <label class="slider-group">
+                <span>LEVEL</span>
+                <input id="drone-volume" type="range" min="0.05" max="0.8" step="0.01" value="0.25" />
+              </label>
+            </div>
+          </div>
+
+          <canvas id="drone-scope" width="170" height="46" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED SIGNAL PLAYER + THEATER MODE -->
+    <section class="section" id="player">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Active Receiver</p>
+            <h2>Featured Transmission</h2>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="theater-toggle" type="button">Theater Mode</button>
+        </div>
+
+        <div id="player-home-slot">
+          {{FEATURED_PLAYER_HTML}}
+        </div>
+      </div>
+    </section>
+
+    <div class="theater-backdrop" id="theater-backdrop" role="dialog" aria-modal="true" aria-label="Theater Mode player">
+      <div id="theater-slot" style="width:min(1160px,100%)"></div>
+    </div>
+
+    <!-- ALBUMS -->
+    <section class="section" id="albums">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">YouTube Playlists</p>
+            <h2>Themed Albums</h2>
+            <p class="section-desc">Each album lives as a dedicated YouTube playlist — click any album to filter its transmissions below or open the full cosmic journey directly on YouTube.</p>
+          </div>
+        </div>
+        <div class="albums-grid">
+          {{ALBUMS_HTML}}
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSMISSIONS ARCHIVE -->
+    <section class="section" id="transmissions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Full Signal Archive</p>
+            <h2>All Transmissions</h2>
+          </div>
+          <span class="badge" id="result-count">{{TRACK_COUNT}} transmissions</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="chip-row" role="group" aria-label="Filter by mood">
+            <button class="chip mood-chip active" type="button" data-mood="All">All</button>
+            <button class="chip mood-chip" type="button" data-mood="Space Journey">Space Journey</button>
+            <button class="chip mood-chip" type="button" data-mood="Healing & Frequencies">Healing &amp; Frequencies</button>
+            <button class="chip mood-chip" type="button" data-mood="Sleep">Sleep</button>
+            <button class="chip mood-chip" type="button" data-mood="Focus">Focus</button>
+            <button class="chip mood-chip" type="button" data-mood="Trance & Bots">Trance &amp; Bots</button>
+          </div>
+          <input class="search-input" id="track-search" type="search" placeholder="Search planets, Hz, tracks…" aria-label="Search transmissions" />
+        </div>
+
+        <div class="tracks-grid" id="tracks-grid">
+          {{TRACKS_HTML}}
+        </div>
+      </div>
+    </section>
+
+    <!-- XENOFADER PLUGINS -->
+    <section class="section" id="xenofader">
+      <div class="container">
+        <div class="xenofader-panel">
+          <div class="xf-header">
+            <div class="xf-logo-wrap">
+              <p class="eyebrow" style="margin:0">In-House Audio Lab</p>
+              <img class="xf-logo" src="/assets/xenofader-logo.png" width="960" height="320" alt="XenoFader logo" />
+              <p class="section-desc" style="margin:0">{{XENOFADER_INTRO}}</p>
+            </div>
+            <button class="btn btn-primary" type="button" data-filter-album="solar-system">Hear It in Solar System →</button>
+          </div>
+
+          <div class="xf-grid">
+            {{PLUGINS_HTML}}
+          </div>
+
+          <div class="xf-note-bar">{{XENOFADER_NOTE}}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE ALIEN ARCHIVE (BLOGGER STORY) -->
+    <section class="section" id="alien-log">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Recovered Blogger Archive</p>
+            <h2>The Alien Log</h2>
+            <p class="section-desc">Read the origin story behind Synthesizer Alien while listening to its paired transmission.</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="{{BLOGGER_URL}}" target="_blank" rel="noopener noreferrer">Open Original Blog ↗</a>
+        </div>
+
+        {{LORE_HTML}}
+      </div>
+    </section>
+
+    <!-- LISTENING MODES (SEO) -->
+    <section class="section" id="modes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Choose Your Frequency</p>
+            <h2>Listening Modes</h2>
+          </div>
+        </div>
+        <div class="modes-grid">
+          <button class="mode-card" type="button" data-select-mood="Space Journey">
+            <span class="mode-icon">01 · Voyage</span>
+            <h3>Cosmic Exploration</h3>
+            <p>Long-form planetary journeys across the Sun, Mars, Saturn, Neptune, and Pluto.</p>
+          </button>
+          <button class="mode-card" type="button" data-select-mood="Healing & Frequencies">
+            <span class="mode-icon">02 · Resonance</span>
+            <h3>432 Hz &amp; 963 Hz Sessions</h3>
+            <p>Calming frequency soundscapes including Alpha 10.5 Hz and Theta 6 Hz pulses.</p>
+          </button>
+          <button class="mode-card" type="button" data-select-mood="Sleep">
+            <span class="mode-icon">03 · Drift</span>
+            <h3>Space Ambient for Sleep</h3>
+            <p>Soft, evolving analog pads with zero harsh jumps for late-night drifting.</p>
+          </button>
+          <button class="mode-card" type="button" data-select-mood="Focus">
+            <span class="mode-icon">04 · Flow</span>
+            <h3>Focus, Reading &amp; Coding</h3>
+            <p>Berlin School atmosphere and sci-fi momentum to stay locked in for hours.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <p class="eyebrow">Join the Frequency</p>
+            <h2>Don’t Miss the Next Signal</h2>
+            <p>Subscribe on YouTube to catch every new planet, healing frequency session, and XenoFader sound design experiment the moment it transmits.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
+            <a class="btn btn-yt" href="{{YOUTUBE_SUBSCRIBE_URL}}" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a>
+            <a class="btn btn-ghost" href="{{YOUTUBE_CHANNEL_URL}}" target="_blank" rel="noopener noreferrer">Visit Channel ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand">
+            <img class="brand-avatar" src="/assets/alien-avatar.png" width="40" height="40" alt="Synthesizer Alien" />
+            <span class="brand-text">
+              <span class="brand-title">SYNTHESIZER ALIEN</span>
+              <span class="brand-sub">TRANSMITTING FROM BEYOND THE HORIZON</span>
+            </span>
+          </div>
+          <p class="influences">Inspired by {{INFLUENCES}}. {{DISCLAIMER}}</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="{{YOUTUBE_CHANNEL_URL}}" target="_blank" rel="noopener noreferrer">YouTube Channel ↗</a>
+          <a href="{{BLOGGER_URL}}" target="_blank" rel="noopener noreferrer">Alien Blog ↗</a>
+          <a href="#albums">Albums</a>
+          <a href="#xenofader">XenoFader</a>
+          <a href="#alien-log">Origin Story</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Synthesizer Alien · XenoFader</span>
+        <span>Last signal sync: {{LAST_SYNCED}}</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>window.__SA_DATA__ = {{INLINE_DATA}};</script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
