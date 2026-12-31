@@ -248,7 +248,7 @@ const jsonLd = {
       url: SITE_URL,
       genre: ['Space Ambient', 'Berlin School', 'Electronic', 'Cinematic Synthesizer'],
       description: site.subtitle,
-      sameAs: [site.youtubeChannelUrl, site.bloggerUrl]
+      sameAs: [site.youtubeChannelUrl, site.bloggerUrl, site.facebookUrl].filter(Boolean)
     },
     ...albumsData.albums.map((a) => ({
       '@type': 'MusicAlbum',
@@ -285,6 +285,7 @@ const html = template
   .replaceAll('{{JSON_LD}}', JSON.stringify(jsonLd).replace(/</g, '\\u003c'))
   .replaceAll('{{YOUTUBE_SUBSCRIBE_URL}}', esc(site.youtubeSubscribeUrl))
   .replaceAll('{{YOUTUBE_CHANNEL_URL}}', esc(site.youtubeChannelUrl))
+  .replaceAll('{{FACEBOOK_URL}}', esc(site.facebookUrl))
   .replaceAll('{{BLOGGER_URL}}', esc(site.bloggerUrl))
   .replaceAll('{{HANDLE}}', esc(site.handle))
   .replaceAll('{{TAGLINE}}', esc(site.tagline))
