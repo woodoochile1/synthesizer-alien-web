@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-31",
+  "lastSynced": "2027-01-01",
   "featuredVideoId": "Kgvj2clrVEc",
   "latestVideoId": "G37n8kBeRM0",
   "albums": [
@@ -15,12 +15,26 @@
       "xenofaderNote": "Textural pads, evolving drones, and orbital echoes sculpted with XenoFader instruments.",
       "tracks": [
         {
+          "id": "SX54ldW6kVA",
+          "code": "SOL-12",
+          "title": "Relaxing Meditation & Creation -Theta 6 Hz",
+          "duration": "YouTube",
+          "published": "2026-10-20",
+          "moods": [
+            "Space Journey"
+          ],
+          "description": "RELAXING MEDITATION & CREATION - THETA 6 HZ Drift into a spacious cosmic soundscape built around a 6 Hz theta pulse. Warm analog-style synthesizers, slowly unfolding harmonies and deep ambient texture"
+        },
+        {
           "id": "Mp3LRYMXM9U",
           "code": "SOL-00",
           "title": "SUN: Journey to the Burning Star",
           "duration": "13:11",
           "published": "2026-09-18",
-          "moods": ["Space Journey", "Focus"],
+          "moods": [
+            "Space Journey",
+            "Focus"
+          ],
           "description": "Journey to the heart of our Solar System and experience the immense power of the Sun through atmospheric synthesizers and cinematic drones."
         },
         {
@@ -29,7 +43,10 @@
           "title": "MERCURY: Journey to the Swift Planet",
           "duration": "36:16",
           "published": "2026-09-20",
-          "moods": ["Space Journey", "Focus"],
+          "moods": [
+            "Space Journey",
+            "Focus"
+          ],
           "description": "Travel across the scorched landscapes of Mercury, the smallest and fastest planet in our Solar System."
         },
         {
@@ -38,7 +55,10 @@
           "title": "VENUS: Journey to the Veiled World",
           "duration": "24:23",
           "published": "2026-09-22",
-          "moods": ["Space Journey", "Sleep"],
+          "moods": [
+            "Space Journey",
+            "Sleep"
+          ],
           "description": "Enter the glowing atmosphere of Venus, a mysterious world hidden beneath dense amber clouds."
         },
         {
@@ -47,7 +67,11 @@
           "title": "EARTH: Journey to the Blue Planet",
           "duration": "32:37",
           "published": "2026-09-24",
-          "moods": ["Space Journey", "Sleep", "Focus"],
+          "moods": [
+            "Space Journey",
+            "Sleep",
+            "Focus"
+          ],
           "description": "See our home from the silence of space — oceans, clouds, living landscapes, and a fragile blue glow beneath the stars."
         },
         {
@@ -56,7 +80,10 @@
           "title": "The Moon: Earthrise from the Moon",
           "duration": "40:41",
           "published": "2026-10-20",
-          "moods": ["Space Journey", "Sleep"],
+          "moods": [
+            "Space Journey",
+            "Sleep"
+          ],
           "description": "A relaxing cosmic ambient journey inspired by the view of Earth rising above the silent lunar horizon."
         },
         {
@@ -65,7 +92,10 @@
           "title": "MARS: Journey to the Red Desert",
           "duration": "34:41",
           "published": "2026-09-26",
-          "moods": ["Space Journey", "Focus"],
+          "moods": [
+            "Space Journey",
+            "Focus"
+          ],
           "description": "Cross the red desert of Mars through deep analog drones, ancient valleys, immense volcanoes, and dust-covered plains."
         },
         {
@@ -74,7 +104,10 @@
           "title": "JUPITER: Journey to the Gas Giant",
           "duration": "22:54",
           "published": "2026-09-28",
-          "moods": ["Space Journey", "Focus"],
+          "moods": [
+            "Space Journey",
+            "Focus"
+          ],
           "description": "Approach the immense swirling clouds of Jupiter, the largest planet in our Solar System."
         },
         {
@@ -83,7 +116,11 @@
           "title": "SATURN: Journey to the Ringed World",
           "duration": "35:27",
           "published": "2026-10-03",
-          "moods": ["Space Journey", "Sleep", "Focus"],
+          "moods": [
+            "Space Journey",
+            "Sleep",
+            "Focus"
+          ],
           "description": "Glide above the magnificent ice rings of Saturn on an immersive, peaceful voyage through deep space."
         },
         {
@@ -92,7 +129,10 @@
           "title": "URANUS: Journey to the Ice Giant",
           "duration": "24:21",
           "published": "2026-09-30",
-          "moods": ["Space Journey", "Sleep"],
+          "moods": [
+            "Space Journey",
+            "Sleep"
+          ],
           "description": "Venture into the cold cyan atmosphere of Uranus, the distant ice giant that rotates on its side."
         },
         {
@@ -101,7 +141,10 @@
           "title": "NEPTUNE: Journey to the Blue Giant",
           "duration": "24:18",
           "published": "2026-10-06",
-          "moods": ["Space Journey", "Sleep"],
+          "moods": [
+            "Space Journey",
+            "Sleep"
+          ],
           "description": "Sail across the deep azure storms and supersonic winds of Neptune at the outer edge of the planets."
         },
         {
@@ -110,7 +153,10 @@
           "title": "PLUTO: Journey to the Distant World",
           "duration": "41:31",
           "published": "2026-10-09",
-          "moods": ["Space Journey", "Sleep"],
+          "moods": [
+            "Space Journey",
+            "Sleep"
+          ],
           "description": "Drift towards Pluto, a small frozen world floating in the mysterious darkness beyond Neptune."
         }
       ]
@@ -132,7 +178,11 @@
           "title": "10.5 Hz — Law of Attraction, Abundance & Coherence",
           "duration": "1:31:26",
           "published": "2026-11-20",
-          "moods": ["Healing & Frequencies", "Focus", "Sleep"],
+          "moods": [
+            "Healing & Frequencies",
+            "Focus",
+            "Sleep"
+          ],
           "description": "A 90-minute 10.5 Hz alpha-range frequency session blending luminous synthesizer textures for meditation and coherence."
         },
         {
@@ -141,7 +191,10 @@
           "title": "COSMIC VOYAGE — Spiritual Connection (963 Hz)",
           "duration": "41:55",
           "published": "2026-11-11",
-          "moods": ["Healing & Frequencies", "Sleep"],
+          "moods": [
+            "Healing & Frequencies",
+            "Sleep"
+          ],
           "description": "A 963 Hz cosmic ambient journey crafted with expansive synthesizer soundscapes that invite you to slow down and tune in."
         },
         {
@@ -150,7 +203,11 @@
           "title": "432 Hz — Calming Tone From Outer Space",
           "duration": "1:01:19",
           "published": "2026-11-08",
-          "moods": ["Healing & Frequencies", "Sleep", "Focus"],
+          "moods": [
+            "Healing & Frequencies",
+            "Sleep",
+            "Focus"
+          ],
           "description": "Over an hour of calming 432 Hz space ambient textures designed to leave everyday noise far behind."
         },
         {
@@ -159,7 +216,10 @@
           "title": "Relaxing Meditation & Creation — Theta 6 Hz",
           "duration": "1:17:37",
           "published": "2026-10-20",
-          "moods": ["Healing & Frequencies", "Sleep"],
+          "moods": [
+            "Healing & Frequencies",
+            "Sleep"
+          ],
           "description": "Drift into a spacious cosmic soundscape built around a warm 6 Hz theta pulse for deep meditation and creative rest."
         }
       ]
@@ -181,7 +241,10 @@
           "title": "Smashing Trance Dancing Robot",
           "duration": "31:17",
           "published": "2026-11-05",
-          "moods": ["Trance & Bots", "Focus"],
+          "moods": [
+            "Trance & Bots",
+            "Focus"
+          ],
           "description": "A robot comes alive on the electronic dancefloor — 31 minutes of kinetic trance and futuristic synthesizer momentum."
         }
       ]
